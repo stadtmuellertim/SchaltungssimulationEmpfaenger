@@ -1,0 +1,43 @@
+// Point Netlist Generated on: Jan 14 09:38:18 2026
+// Generated for: spectre
+// Design Netlist Generated on: Jan 14 09:38:17 2026
+// Design library name: Projekt
+// Design cell name: GleichrichterTestbench_DC
+// Design view name: schematic
+simulator lang=spectre
+global 0
+parameters V_IN_DC=0
+include "/apps/ic/gpdk/gpdk045_v_6_0/gpdk045//../models/spectre/gpdk045.scs" section=mc
+
+// Library name: Projekt
+// Cell name: Gleichrichter
+// View name: schematic
+subckt Gleichrichter \+ \- AC1 AC2
+    D4 (\- AC2) g45pd2svt area=40f pj=800n m=1
+    D2 (\- AC1) g45pd2svt area=40f pj=800n m=1
+    D3 (AC2 \+) g45pd2svt area=40f pj=800n m=1
+    D1 (AC1 \+) g45pd2svt area=40f pj=800n m=1
+ends Gleichrichter
+// End of subcircuit definition.
+
+// Library name: Projekt
+// Cell name: GleichrichterTestbench_DC
+// View name: schematic
+I0 (V_OUT 0 AC_IN_POS AC_IN_NEG) Gleichrichter
+V0 (AC_IN_POS AC_IN_NEG) vsource dc=V_IN_DC type=dc
+R1 (V_OUT 0) resistor r=1M
+C0 (V_OUT 0) capacitor c=1f
+simulatorOptions options psfversion="1.4.0" reltol=1e-3 vabstol=1e-6 \
+    iabstol=1e-12 temp=27 tnom=27 scalem=1.0 scale=1.0 gmin=1e-12 rforce=1 \
+    maxnotes=5 maxwarns=5 digits=5 cols=80 pivrel=1e-3 \
+    sensfile="../psf/sens.output" checklimitdest=psf 
+dc dc param=V_IN_DC start=-1.8 stop=1.8 step=0.01 write="spectre.dc" \
+    oppoint=rawfile maxiters=150 maxsteps=10000 annotate=status 
+modelParameter info what=models where=rawfile
+element info what=inst where=rawfile
+outputParameter info what=output where=rawfile
+designParamVals info what=parameters where=rawfile
+primitives info what=primitives where=rawfile
+subckts info what=subckts where=rawfile
+save I0:1 V_OUT 
+saveOptions options save=allpub

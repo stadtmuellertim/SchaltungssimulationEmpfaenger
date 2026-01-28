@@ -1,0 +1,45 @@
+// Point Netlist Generated on: Jan 15 07:20:25 2026
+// Generated for: spectre
+// Design Netlist Generated on: Jan 15 07:04:19 2026
+// Design library name: Projekt
+// Design cell name: GleichrichterTestbench_TRAN
+// Design view name: schematic
+simulator lang=spectre
+global 0
+parameters R_LOAD=100e6 F_IN=4.2305551M 42.305551M 423.05551M C_LOAD=1p
+include "/apps/ic/gpdk/gpdk045_v_6_0/gpdk045//../models/spectre/gpdk045.scs" section=mc
+simulator lang=spectre
+
+// Library name: Projekt
+// Cell name: Gleichrichter
+// View name: schematic
+subckt Gleichrichter \+ \- AC1 AC2
+    D4 (\- AC2) g45pd2svt area=40f pj=800n m=1
+    D3 (AC2 \+) g45pd2svt area=40f pj=800n m=1
+    D2 (\- AC1) g45pd2svt area=40f pj=800n m=1
+    D1 (AC1 \+) g45pd2svt area=40f pj=800n m=1
+ends Gleichrichter
+// End of subcircuit definition.
+
+// Library name: Projekt
+// Cell name: GleichrichterTestbench_TRAN
+// View name: schematic
+I0 (V_OUT 0 V_IN_POS V_IN_NEG) Gleichrichter
+V0 (V_IN_POS V_IN_NEG) vsource type=sine ampl=1.8 sinephase=0 freq=F_IN
+R0 (V_OUT 0) resistor r=R_LOAD
+C0 (V_OUT 0) capacitor c=C_LOAD
+simulatorOptions options psfversion="1.4.0" reltol=1e-3 vabstol=1e-6 \
+    iabstol=1e-12 temp=27 tnom=27 scalem=1.0 scale=1.0 gmin=1e-12 rforce=1 \
+    maxnotes=5 maxwarns=5 digits=5 cols=80 pivrel=1e-3 \
+    sensfile="../psf/sens.output" checklimitdest=psf 
+tran tran stop=10u errpreset=moderate write="spectre.ic" \
+    writefinal="spectre.fc" annotate=status maxiters=5 
+finalTimeOP info what=oppoint where=rawfile
+modelParameter info what=models where=rawfile
+element info what=inst where=rawfile
+outputParameter info what=output where=rawfile
+designParamVals info what=parameters where=rawfile
+primitives info what=primitives where=rawfile
+subckts info what=subckts where=rawfile
+save I0:1 V_IN_POS V_IN_NEG 
+saveOptions options save=allpub

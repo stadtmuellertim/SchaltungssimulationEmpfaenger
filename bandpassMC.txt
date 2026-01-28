@@ -1,0 +1,42 @@
+// Point Netlist Generated on: Jan 10 21:18:39 2026
+// Generated for: spectre
+// Design Netlist Generated on: Jan 10 21:18:39 2026
+// Design library name: Projekt
+// Design cell name: BandpassTestbench
+// Design view name: schematic
+simulator lang=spectre
+global 0
+parameters R0=27 R1=2700 L0=1.0157u L1=1.0157u C_LOAD=0p
+include "/apps/ic/gpdk/gpdk045_v_6_0/gpdk045//../models/spectre/gpdk045.scs" section=mc
+
+// Library name: Projekt
+// Cell name: Bandpass
+// View name: schematic
+subckt Bandpass GND IN OUT
+parameters _par0=2.7k _par1=27 _par2=1.0157u _par3=1.0157u
+    R1 (GND OUT) resistor r=_par0
+    R0 (IN lpOout) resistor r=_par1
+    L0 (lpOout GND) inductor l=_par2
+    L1 (lpOout OUT) inductor l=_par3
+ends Bandpass
+// End of subcircuit definition.
+
+// Library name: Projekt
+// Cell name: BandpassTestbench
+// View name: schematic
+I0 (0 net2 OUT) Bandpass _par0=R1 _par1=R0 _par2=L0 _par3=L1
+V0 (net2 0) vsource mag=1 type=sine
+CL (OUT 0) capacitor c=C_LOAD
+simulatorOptions options psfversion="1.4.0" reltol=1e-3 vabstol=1e-6 \
+    iabstol=1e-12 temp=27 tnom=27 scalem=1.0 scale=1.0 gmin=1e-12 rforce=1 \
+    maxnotes=5 maxwarns=5 digits=5 cols=80 pivrel=1e-3 \
+    sensfile="../psf/sens.output" checklimitdest=psf 
+ac ac start=800e3 stop=900e6 step=5k annotate=status 
+modelParameter info what=models where=rawfile
+element info what=inst where=rawfile
+outputParameter info what=output where=rawfile
+designParamVals info what=parameters where=rawfile
+primitives info what=primitives where=rawfile
+subckts info what=subckts where=rawfile
+save OUT 
+saveOptions options save=allpub

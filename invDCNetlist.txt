@@ -1,0 +1,58 @@
+// Point Netlist Generated on: Jan 13 07:20:57 2026
+// Generated for: spectre
+// Design Netlist Generated on: Jan 13 07:19:14 2026
+// Design library name: Projekt
+// Design cell name: InverterTestbench_DC
+// Design view name: schematic
+simulator lang=spectre
+global 0 vdd!
+parameters vdd=1.8 V_IN=0 V_COM=0.9
+include "/apps/ic/gpdk/gpdk045_v_6_0/gpdk045//../models/spectre/gpdk045.scs" section=mc
+simulator lang=spectre
+
+// Library name: Projekt
+// Cell name: Inverter
+// View name: schematic
+subckt Inverter GND IN\+ IN\- OUT\+ OUT\- VDD
+    PM1 (OUT\- IN\- VDD VDD) g45p2svt w=(40u) l=180n nf=4 as=4.4p ad=3.2p \
+        ps=60.88u pd=40.64u nrd=2m nrs=2.75m sa=150n sb=150n sd=200n \
+        sca=29.62924 scb=0.03494 scc=0.00276 m=(1)
+    PM0 (OUT\+ IN\+ VDD VDD) g45p2svt w=(40u) l=180n nf=4 as=4.4p ad=3.2p \
+        ps=60.88u pd=40.64u nrd=2m nrs=2.75m sa=150n sb=150n sd=200n \
+        sca=29.62924 scb=0.03494 scc=0.00276 m=(1)
+    NM1 (OUT\- IN\- GND GND) g45n2svt w=(40u) l=180n nf=4 as=4.4p ad=3.2p \
+        ps=60.88u pd=40.64u nrd=2m nrs=2.75m sa=150n sb=150n sd=200n \
+        sca=29.62924 scb=0.03494 scc=0.00276 m=(1)
+    NM0 (OUT\+ IN\+ GND GND) g45n2svt w=(40u) l=180n nf=4 as=4.4p ad=3.2p \
+        ps=60.88u pd=40.64u nrd=2m nrs=2.75m sa=150n sb=150n sd=200n \
+        sca=29.62924 scb=0.03494 scc=0.00276 m=(1)
+ends Inverter
+// End of subcircuit definition.
+
+// Library name: Projekt
+// Cell name: InverterTestbench_DC
+// View name: schematic
+I0 (0 V_IN\+ V_IN\- OUT\+ OUT\- vdd!) Inverter
+V8 (net5 0) vsource dc=V_COM type=dc
+V2 (V_IN\+ net2) vsource dc=V_IN type=dc
+V4 (V_IN\- net5) vsource dc=-1*V_IN type=dc
+V7 (net2 0) vsource dc=V_COM type=dc
+V0 (vdd! 0) vsource dc=vdd type=dc
+R1 (OUT\+ 0) resistor r=1M
+R0 (OUT\- 0) resistor r=1M
+simulatorOptions options psfversion="1.4.0" reltol=1e-3 vabstol=1e-6 \
+    iabstol=1e-12 temp=27 tnom=27 scalem=1.0 scale=1.0 gmin=1e-12 rforce=1 \
+    maxnotes=5 maxwarns=5 digits=5 cols=80 pivrel=1e-3 \
+    sensfile="../psf/sens.output" checklimitdest=psf 
+dcOp dc write="spectre.dc" maxiters=150 maxsteps=10000 annotate=status
+dcOpInfo info what=oppoint where=rawfile
+dc dc param=V_IN start=-0.9 stop=0.9 step=0.0001 oppoint=rawfile \
+    maxiters=150 maxsteps=10000 annotate=status
+modelParameter info what=models where=rawfile
+element info what=inst where=rawfile
+outputParameter info what=output where=rawfile
+designParamVals info what=parameters where=rawfile
+primitives info what=primitives where=rawfile
+subckts info what=subckts where=rawfile
+save I0:6 V_IN\+ V_IN\- OUT\+ OUT\- 
+saveOptions options save=allpub

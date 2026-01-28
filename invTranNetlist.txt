@@ -1,0 +1,58 @@
+// Point Netlist Generated on: Jan 13 07:29:37 2026
+// Generated for: spectre
+// Design Netlist Generated on: Jan 13 07:28:09 2026
+// Design library name: Projekt
+// Design cell name: InverterTestbench_TRAN
+// Design view name: schematic
+simulator lang=spectre
+global 0 vdd!
+parameters vdd=1.8 C_LOAD=5p 10p 20p
+include "/apps/ic/gpdk/gpdk045_v_6_0/gpdk045//../models/spectre/gpdk045.scs" section=mc
+simulator lang=spectre
+
+// Library name: Projekt
+// Cell name: Inverter
+// View name: schematic
+subckt Inverter GND IN\+ IN\- OUT\+ OUT\- VDD
+    PM1 (OUT\- IN\- VDD VDD) g45p2svt w=(40u) l=180n nf=4 as=4.4p ad=3.2p \
+        ps=60.88u pd=40.64u nrd=2m nrs=2.75m sa=150n sb=150n sd=200n \
+        sca=29.62924 scb=0.03494 scc=0.00276 m=(1)
+    PM0 (OUT\+ IN\+ VDD VDD) g45p2svt w=(40u) l=180n nf=4 as=4.4p ad=3.2p \
+        ps=60.88u pd=40.64u nrd=2m nrs=2.75m sa=150n sb=150n sd=200n \
+        sca=29.62924 scb=0.03494 scc=0.00276 m=(1)
+    NM1 (OUT\- IN\- GND GND) g45n2svt w=(40u) l=180n nf=4 as=4.4p ad=3.2p \
+        ps=60.88u pd=40.64u nrd=2m nrs=2.75m sa=150n sb=150n sd=200n \
+        sca=29.62924 scb=0.03494 scc=0.00276 m=(1)
+    NM0 (OUT\+ IN\+ GND GND) g45n2svt w=(40u) l=180n nf=4 as=4.4p ad=3.2p \
+        ps=60.88u pd=40.64u nrd=2m nrs=2.75m sa=150n sb=150n sd=200n \
+        sca=29.62924 scb=0.03494 scc=0.00276 m=(1)
+ends Inverter
+// End of subcircuit definition.
+
+// Library name: Projekt
+// Cell name: InverterTestbench_TRAN
+// View name: schematic
+I0 (0 IN\+ IN\- OUT\+ OUT\- vdd!) Inverter
+V5 (net6 0) vsource dc=900.0m type=dc
+V0 (vdd! 0) vsource dc=vdd type=dc
+V4 (net4 0) vsource dc=900.0m type=dc
+C1 (OUT\+ 0) capacitor c=C_LOAD
+C0 (OUT\- 0) capacitor c=C_LOAD
+V3 (IN\+ net4) vsource phase=0 type=pulse val0=-0.5*vdd val1=0.5*vdd \
+        period=100u delay=1n rise=100p fall=100p width=10n
+V2 (IN\- net6) vsource mag=500m phase=180 type=pulse val0=0.5*vdd \
+        val1=-0.5*vdd period=100u delay=1n rise=100p fall=100p width=10n
+simulatorOptions options psfversion="1.4.0" reltol=1e-3 vabstol=1e-6 \
+    iabstol=1e-12 temp=27 tnom=27 scalem=1.0 scale=1.0 gmin=1e-12 rforce=1 \
+    maxnotes=5 maxwarns=5 digits=5 cols=80 pivrel=1e-3 \
+    sensfile="../psf/sens.output" checklimitdest=psf 
+tran tran stop=20n errpreset=conservative write="spectre.ic" \
+    writefinal="spectre.fc" annotate=status maxiters=5 
+finalTimeOP info what=oppoint where=rawfile
+modelParameter info what=models where=rawfile
+element info what=inst where=rawfile
+outputParameter info what=output where=rawfile
+designParamVals info what=parameters where=rawfile
+primitives info what=primitives where=rawfile
+subckts info what=subckts where=rawfile
+saveOptions options save=allpub

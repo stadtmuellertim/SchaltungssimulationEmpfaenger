@@ -1,0 +1,267 @@
+// Point Netlist Generated on: Jan 11 14:38:46 2026
+// Generated for: spectre
+// Design Netlist Generated on: Jan 11 13:07:17 2026
+// Design library name: Projekt
+// Design cell name: VerstaerkerTestbench
+// Design view name: schematic
+simulator lang=spectre
+global 0
+parameters vdd=1.8 f0=42.305551e6 T0=1/VAR("f0") fsample=45*VAR("f0") \
+    Tsample=1/VAR("fsample") fres=100k TsimMin=1/VAR("fres") \
+    Tsim=500*VAR("T0") Tsettle=10*VAR("T0") \
+    Nsample=(VAR("Tsim")-VAR("Tsettle"))/Tsample
+include "/apps/ic/gpdk/gpdk045_v_6_0/gpdk045//../models/spectre/gpdk045.scs" section=mc
+simulator lang=spectre
+
+// Library name: gpdk045
+// Cell name: resnsnpoly_2
+// View name: schematic
+subckt resnsnpoly_2_pcell_0 MINUS PLUS inh_bulkn
+parameters segL=8u segW=1.5u dtemp=0
+    R33 (n33 MINUS inh_bulkn) g45rnsnp l=segL w=segW trise=dtemp
+    R32 (n32 n33 inh_bulkn) g45rnsnp l=segL w=segW trise=dtemp
+    R31 (n31 n32 inh_bulkn) g45rnsnp l=segL w=segW trise=dtemp
+    R30 (n30 n31 inh_bulkn) g45rnsnp l=segL w=segW trise=dtemp
+    R29 (n29 n30 inh_bulkn) g45rnsnp l=segL w=segW trise=dtemp
+    R28 (n28 n29 inh_bulkn) g45rnsnp l=segL w=segW trise=dtemp
+    R27 (n27 n28 inh_bulkn) g45rnsnp l=segL w=segW trise=dtemp
+    R26 (n26 n27 inh_bulkn) g45rnsnp l=segL w=segW trise=dtemp
+    R25 (n25 n26 inh_bulkn) g45rnsnp l=segL w=segW trise=dtemp
+    R24 (n24 n25 inh_bulkn) g45rnsnp l=segL w=segW trise=dtemp
+    R23 (n23 n24 inh_bulkn) g45rnsnp l=segL w=segW trise=dtemp
+    R22 (n22 n23 inh_bulkn) g45rnsnp l=segL w=segW trise=dtemp
+    R21 (n21 n22 inh_bulkn) g45rnsnp l=segL w=segW trise=dtemp
+    R20 (n20 n21 inh_bulkn) g45rnsnp l=segL w=segW trise=dtemp
+    R19 (n19 n20 inh_bulkn) g45rnsnp l=segL w=segW trise=dtemp
+    R18 (n18 n19 inh_bulkn) g45rnsnp l=segL w=segW trise=dtemp
+    R17 (n17 n18 inh_bulkn) g45rnsnp l=segL w=segW trise=dtemp
+    R16 (n16 n17 inh_bulkn) g45rnsnp l=segL w=segW trise=dtemp
+    R15 (n15 n16 inh_bulkn) g45rnsnp l=segL w=segW trise=dtemp
+    R14 (n14 n15 inh_bulkn) g45rnsnp l=segL w=segW trise=dtemp
+    R13 (n13 n14 inh_bulkn) g45rnsnp l=segL w=segW trise=dtemp
+    R12 (n12 n13 inh_bulkn) g45rnsnp l=segL w=segW trise=dtemp
+    R11 (n11 n12 inh_bulkn) g45rnsnp l=segL w=segW trise=dtemp
+    R10 (n10 n11 inh_bulkn) g45rnsnp l=segL w=segW trise=dtemp
+    R9 (n9 n10 inh_bulkn) g45rnsnp l=segL w=segW trise=dtemp
+    R8 (n8 n9 inh_bulkn) g45rnsnp l=segL w=segW trise=dtemp
+    R7 (n7 n8 inh_bulkn) g45rnsnp l=segL w=segW trise=dtemp
+    R6 (n6 n7 inh_bulkn) g45rnsnp l=segL w=segW trise=dtemp
+    R5 (n5 n6 inh_bulkn) g45rnsnp l=segL w=segW trise=dtemp
+    R4 (n4 n5 inh_bulkn) g45rnsnp l=segL w=segW trise=dtemp
+    R3 (n3 n4 inh_bulkn) g45rnsnp l=segL w=segW trise=dtemp
+    R2 (n2 n3 inh_bulkn) g45rnsnp l=segL w=segW trise=dtemp
+    R1 (n1 n2 inh_bulkn) g45rnsnp l=segL w=segW trise=dtemp
+    R0 (PLUS n1 inh_bulkn) g45rnsnp l=segL w=segW trise=dtemp
+ends resnsnpoly_2_pcell_0
+// End of subcircuit definition.
+
+// Library name: gpdk045
+// Cell name: resnsnpoly_2
+// View name: schematic
+subckt resnsnpoly_2_pcell_1 MINUS PLUS inh_bulkn
+parameters segL=8u segW=1.5u dtemp=0
+    R99 (n99 MINUS inh_bulkn) g45rnsnp l=segL w=segW trise=dtemp
+    R98 (n98 n99 inh_bulkn) g45rnsnp l=segL w=segW trise=dtemp
+    R97 (n97 n98 inh_bulkn) g45rnsnp l=segL w=segW trise=dtemp
+    R96 (n96 n97 inh_bulkn) g45rnsnp l=segL w=segW trise=dtemp
+    R95 (n95 n96 inh_bulkn) g45rnsnp l=segL w=segW trise=dtemp
+    R94 (n94 n95 inh_bulkn) g45rnsnp l=segL w=segW trise=dtemp
+    R93 (n93 n94 inh_bulkn) g45rnsnp l=segL w=segW trise=dtemp
+    R92 (n92 n93 inh_bulkn) g45rnsnp l=segL w=segW trise=dtemp
+    R91 (n91 n92 inh_bulkn) g45rnsnp l=segL w=segW trise=dtemp
+    R90 (n90 n91 inh_bulkn) g45rnsnp l=segL w=segW trise=dtemp
+    R89 (n89 n90 inh_bulkn) g45rnsnp l=segL w=segW trise=dtemp
+    R88 (n88 n89 inh_bulkn) g45rnsnp l=segL w=segW trise=dtemp
+    R87 (n87 n88 inh_bulkn) g45rnsnp l=segL w=segW trise=dtemp
+    R86 (n86 n87 inh_bulkn) g45rnsnp l=segL w=segW trise=dtemp
+    R85 (n85 n86 inh_bulkn) g45rnsnp l=segL w=segW trise=dtemp
+    R84 (n84 n85 inh_bulkn) g45rnsnp l=segL w=segW trise=dtemp
+    R83 (n83 n84 inh_bulkn) g45rnsnp l=segL w=segW trise=dtemp
+    R82 (n82 n83 inh_bulkn) g45rnsnp l=segL w=segW trise=dtemp
+    R81 (n81 n82 inh_bulkn) g45rnsnp l=segL w=segW trise=dtemp
+    R80 (n80 n81 inh_bulkn) g45rnsnp l=segL w=segW trise=dtemp
+    R79 (n79 n80 inh_bulkn) g45rnsnp l=segL w=segW trise=dtemp
+    R78 (n78 n79 inh_bulkn) g45rnsnp l=segL w=segW trise=dtemp
+    R77 (n77 n78 inh_bulkn) g45rnsnp l=segL w=segW trise=dtemp
+    R76 (n76 n77 inh_bulkn) g45rnsnp l=segL w=segW trise=dtemp
+    R75 (n75 n76 inh_bulkn) g45rnsnp l=segL w=segW trise=dtemp
+    R74 (n74 n75 inh_bulkn) g45rnsnp l=segL w=segW trise=dtemp
+    R73 (n73 n74 inh_bulkn) g45rnsnp l=segL w=segW trise=dtemp
+    R72 (n72 n73 inh_bulkn) g45rnsnp l=segL w=segW trise=dtemp
+    R71 (n71 n72 inh_bulkn) g45rnsnp l=segL w=segW trise=dtemp
+    R70 (n70 n71 inh_bulkn) g45rnsnp l=segL w=segW trise=dtemp
+    R69 (n69 n70 inh_bulkn) g45rnsnp l=segL w=segW trise=dtemp
+    R68 (n68 n69 inh_bulkn) g45rnsnp l=segL w=segW trise=dtemp
+    R67 (n67 n68 inh_bulkn) g45rnsnp l=segL w=segW trise=dtemp
+    R66 (n66 n67 inh_bulkn) g45rnsnp l=segL w=segW trise=dtemp
+    R65 (n65 n66 inh_bulkn) g45rnsnp l=segL w=segW trise=dtemp
+    R64 (n64 n65 inh_bulkn) g45rnsnp l=segL w=segW trise=dtemp
+    R63 (n63 n64 inh_bulkn) g45rnsnp l=segL w=segW trise=dtemp
+    R62 (n62 n63 inh_bulkn) g45rnsnp l=segL w=segW trise=dtemp
+    R61 (n61 n62 inh_bulkn) g45rnsnp l=segL w=segW trise=dtemp
+    R60 (n60 n61 inh_bulkn) g45rnsnp l=segL w=segW trise=dtemp
+    R59 (n59 n60 inh_bulkn) g45rnsnp l=segL w=segW trise=dtemp
+    R58 (n58 n59 inh_bulkn) g45rnsnp l=segL w=segW trise=dtemp
+    R57 (n57 n58 inh_bulkn) g45rnsnp l=segL w=segW trise=dtemp
+    R56 (n56 n57 inh_bulkn) g45rnsnp l=segL w=segW trise=dtemp
+    R55 (n55 n56 inh_bulkn) g45rnsnp l=segL w=segW trise=dtemp
+    R54 (n54 n55 inh_bulkn) g45rnsnp l=segL w=segW trise=dtemp
+    R53 (n53 n54 inh_bulkn) g45rnsnp l=segL w=segW trise=dtemp
+    R52 (n52 n53 inh_bulkn) g45rnsnp l=segL w=segW trise=dtemp
+    R51 (n51 n52 inh_bulkn) g45rnsnp l=segL w=segW trise=dtemp
+    R50 (n50 n51 inh_bulkn) g45rnsnp l=segL w=segW trise=dtemp
+    R49 (n49 n50 inh_bulkn) g45rnsnp l=segL w=segW trise=dtemp
+    R48 (n48 n49 inh_bulkn) g45rnsnp l=segL w=segW trise=dtemp
+    R47 (n47 n48 inh_bulkn) g45rnsnp l=segL w=segW trise=dtemp
+    R46 (n46 n47 inh_bulkn) g45rnsnp l=segL w=segW trise=dtemp
+    R45 (n45 n46 inh_bulkn) g45rnsnp l=segL w=segW trise=dtemp
+    R44 (n44 n45 inh_bulkn) g45rnsnp l=segL w=segW trise=dtemp
+    R43 (n43 n44 inh_bulkn) g45rnsnp l=segL w=segW trise=dtemp
+    R42 (n42 n43 inh_bulkn) g45rnsnp l=segL w=segW trise=dtemp
+    R41 (n41 n42 inh_bulkn) g45rnsnp l=segL w=segW trise=dtemp
+    R40 (n40 n41 inh_bulkn) g45rnsnp l=segL w=segW trise=dtemp
+    R39 (n39 n40 inh_bulkn) g45rnsnp l=segL w=segW trise=dtemp
+    R38 (n38 n39 inh_bulkn) g45rnsnp l=segL w=segW trise=dtemp
+    R37 (n37 n38 inh_bulkn) g45rnsnp l=segL w=segW trise=dtemp
+    R36 (n36 n37 inh_bulkn) g45rnsnp l=segL w=segW trise=dtemp
+    R35 (n35 n36 inh_bulkn) g45rnsnp l=segL w=segW trise=dtemp
+    R34 (n34 n35 inh_bulkn) g45rnsnp l=segL w=segW trise=dtemp
+    R33 (n33 n34 inh_bulkn) g45rnsnp l=segL w=segW trise=dtemp
+    R32 (n32 n33 inh_bulkn) g45rnsnp l=segL w=segW trise=dtemp
+    R31 (n31 n32 inh_bulkn) g45rnsnp l=segL w=segW trise=dtemp
+    R30 (n30 n31 inh_bulkn) g45rnsnp l=segL w=segW trise=dtemp
+    R29 (n29 n30 inh_bulkn) g45rnsnp l=segL w=segW trise=dtemp
+    R28 (n28 n29 inh_bulkn) g45rnsnp l=segL w=segW trise=dtemp
+    R27 (n27 n28 inh_bulkn) g45rnsnp l=segL w=segW trise=dtemp
+    R26 (n26 n27 inh_bulkn) g45rnsnp l=segL w=segW trise=dtemp
+    R25 (n25 n26 inh_bulkn) g45rnsnp l=segL w=segW trise=dtemp
+    R24 (n24 n25 inh_bulkn) g45rnsnp l=segL w=segW trise=dtemp
+    R23 (n23 n24 inh_bulkn) g45rnsnp l=segL w=segW trise=dtemp
+    R22 (n22 n23 inh_bulkn) g45rnsnp l=segL w=segW trise=dtemp
+    R21 (n21 n22 inh_bulkn) g45rnsnp l=segL w=segW trise=dtemp
+    R20 (n20 n21 inh_bulkn) g45rnsnp l=segL w=segW trise=dtemp
+    R19 (n19 n20 inh_bulkn) g45rnsnp l=segL w=segW trise=dtemp
+    R18 (n18 n19 inh_bulkn) g45rnsnp l=segL w=segW trise=dtemp
+    R17 (n17 n18 inh_bulkn) g45rnsnp l=segL w=segW trise=dtemp
+    R16 (n16 n17 inh_bulkn) g45rnsnp l=segL w=segW trise=dtemp
+    R15 (n15 n16 inh_bulkn) g45rnsnp l=segL w=segW trise=dtemp
+    R14 (n14 n15 inh_bulkn) g45rnsnp l=segL w=segW trise=dtemp
+    R13 (n13 n14 inh_bulkn) g45rnsnp l=segL w=segW trise=dtemp
+    R12 (n12 n13 inh_bulkn) g45rnsnp l=segL w=segW trise=dtemp
+    R11 (n11 n12 inh_bulkn) g45rnsnp l=segL w=segW trise=dtemp
+    R10 (n10 n11 inh_bulkn) g45rnsnp l=segL w=segW trise=dtemp
+    R9 (n9 n10 inh_bulkn) g45rnsnp l=segL w=segW trise=dtemp
+    R8 (n8 n9 inh_bulkn) g45rnsnp l=segL w=segW trise=dtemp
+    R7 (n7 n8 inh_bulkn) g45rnsnp l=segL w=segW trise=dtemp
+    R6 (n6 n7 inh_bulkn) g45rnsnp l=segL w=segW trise=dtemp
+    R5 (n5 n6 inh_bulkn) g45rnsnp l=segL w=segW trise=dtemp
+    R4 (n4 n5 inh_bulkn) g45rnsnp l=segL w=segW trise=dtemp
+    R3 (n3 n4 inh_bulkn) g45rnsnp l=segL w=segW trise=dtemp
+    R2 (n2 n3 inh_bulkn) g45rnsnp l=segL w=segW trise=dtemp
+    R1 (n1 n2 inh_bulkn) g45rnsnp l=segL w=segW trise=dtemp
+    R0 (PLUS n1 inh_bulkn) g45rnsnp l=segL w=segW trise=dtemp
+ends resnsnpoly_2_pcell_1
+// End of subcircuit definition.
+
+// Library name: Projekt
+// Cell name: Verstaerker
+// View name: schematic
+subckt Verstaerker IN\+ IN\- OUT\+ OUT\- VDD VSS
+    N10 (net2 net13 net11 VSS) g45n2svt w=(8u) l=200n nf=1 as=1.2p ad=1.2p \
+        ps=16.3u pd=16.3u nrd=18.75m nrs=18.75m sa=150n sb=150n sd=200n \
+        sca=27.36445 scb=0.03170 scc=0.00230 m=(1)
+    N9 (net16 net10 net11 VSS) g45n2svt w=(8u) l=200n nf=1 as=1.2p ad=1.2p \
+        ps=16.3u pd=16.3u nrd=18.75m nrs=18.75m sa=150n sb=150n sd=200n \
+        sca=28.55567 scb=0.03335 scc=0.00248 m=(1)
+    N4 (net3 net13 net35 VSS) g45n2svt w=(4u) l=400n nf=1 as=600f ad=600f \
+        ps=8.3u pd=8.3u nrd=37.5m nrs=37.5m sa=150n sb=150n sd=200n \
+        sca=23.82298 scb=0.02258 scc=0.00180 m=(1)
+    N3 (net33 net14 net35 VSS) g45n2svt w=(4u) l=400n nf=1 as=600f ad=600f \
+        ps=8.3u pd=8.3u nrd=37.5m nrs=37.5m sa=150n sb=150n sd=200n \
+        sca=23.82298 scb=0.02258 scc=0.00180 m=(1)
+    N8 (OUT\- net5 net7 VSS) g45n2svt w=(30u) l=180n nf=3 as=3.5p ad=3.5p \
+        ps=40.7u pd=40.7u nrd=3.88889m nrs=3.88889m sa=150n sb=150n \
+        sd=200n sca=21.98759 scb=0.02458 scc=0.00162 m=(1)
+    N7 (OUT\+ net6 net7 VSS) g45n2svt w=(30u) l=180n nf=3 as=3.5p ad=3.5p \
+        ps=40.7u pd=40.7u nrd=3.88889m nrs=3.88889m sa=150n sb=150n \
+        sd=200n sca=27.73348 scb=0.03292 scc=0.00240 m=(1)
+    N2 (net5 IN\- net4 VSS) g45n2svt w=(6u) l=300n nf=1 as=900f ad=900f \
+        ps=12.3u pd=12.3u nrd=25m nrs=25m sa=150n sb=150n sd=200n \
+        sca=24.17469 scb=0.02576 scc=0.00184 m=(1)
+    N1 (net6 IN\+ net4 VSS) g45n2svt w=(6u) l=300n nf=1 as=900f ad=900f \
+        ps=12.3u pd=12.3u nrd=25m nrs=25m sa=150n sb=150n sd=200n \
+        sca=24.17469 scb=0.02576 scc=0.00184 m=(1)
+    P7 (net16 net16 VDD VDD) g45p2svt w=(6u) l=300n nf=1 as=900f ad=900f \
+        ps=12.3u pd=12.3u nrd=25m nrs=25m sa=150n sb=150n sd=200n \
+        sca=10.33232 scb=0.00956 scc=0.00014 m=(1)
+    P8 (net2 net2 VDD VDD) g45p2svt w=(6u) l=300n nf=1 as=900f ad=900f \
+        ps=12.3u pd=12.3u nrd=25m nrs=25m sa=150n sb=150n sd=200n \
+        sca=8.76765 scb=0.00711 scc=0.00010 m=(1)
+    P3 (net33 net33 VDD VDD) g45p2svt w=(2u) l=300n nf=1 as=300f ad=300f \
+        ps=4.3u pd=4.3u nrd=75m nrs=75m sa=150n sb=150n sd=200n \
+        sca=11.15242 scb=0.00917 scc=0.00018 m=(1)
+    P4 (net3 net3 VDD VDD) g45p2svt w=(2u) l=300n nf=1 as=300f ad=300f \
+        ps=4.3u pd=4.3u nrd=75m nrs=75m sa=150n sb=150n sd=200n \
+        sca=11.15242 scb=0.00917 scc=0.00018 m=(1)
+    P5 (OUT\+ net2 VDD VDD) g45p2svt w=(48u) l=180n nf=6 as=5.6p ad=4.8p \
+        ps=65.4u pd=49.2u nrd=2.08333m nrs=2.43056m sa=150n sb=150n \
+        sd=200n sca=10.00818 scb=0.00930 scc=0.00013 m=(1)
+    P6 (OUT\- net2 VDD VDD) g45p2svt w=(48u) l=180n nf=6 as=5.6p ad=4.8p \
+        ps=65.4u pd=49.2u nrd=2.08333m nrs=2.43056m sa=150n sb=150n \
+        sd=200n sca=8.44351 scb=0.00685 scc=0.00009 m=(1)
+    P1 (net6 net3 VDD VDD) g45p2svt w=(8u) l=300n nf=1 as=1.2p ad=1.2p \
+        ps=16.3u pd=16.3u nrd=18.75m nrs=18.75m sa=150n sb=150n sd=200n \
+        sca=8.44351 scb=0.00685 scc=0.00009 m=(1)
+    P2 (net5 net3 VDD VDD) g45p2svt w=(8u) l=300n nf=1 as=1.2p ad=1.2p \
+        ps=16.3u pd=16.3u nrd=18.75m nrs=18.75m sa=150n sb=150n sd=200n \
+        sca=10.50800 scb=0.01014 scc=0.00014 m=(1)
+    CMref (net13 VSS) vsource dc=900.0m type=dc
+    R5 (net6 net8 VSS) resnsnpoly_2_pcell_0 segL=445n segW=1.5u dtemp=0
+    R4 (OUT\- net10 VSS) resnsnpoly_2_pcell_1 segL=7.5u segW=1.5u dtemp=0
+    R3 (OUT\+ net10 VSS) resnsnpoly_2_pcell_1 segL=7.5u segW=1.5u dtemp=0
+    R6 (net12 net5 VSS) resnsnpoly_2_pcell_0 segL=445n segW=1.5u dtemp=0
+    R2 (net5 net14 VSS) resnsnpoly_2_pcell_1 segL=51.3u segW=1.5u dtemp=0
+    R1 (net6 net14 VSS) resnsnpoly_2_pcell_1 segL=51.3u segW=1.5u dtemp=0
+    C1 (net33 net14 net33 net33) g45pcap2 w=(10.09u) l=10u m=(2)
+    C2 (net16 net10 net16 net16) g45pcap2 w=(10.09u) l=10u m=(2)
+    C4 (net12 OUT\- net12 net12) g45ncap2 w=(2.165u) l=2.165u m=(1)
+    C3 (net8 OUT\+ net8 net8) g45ncap2 w=(2.165u) l=2.165u m=(1)
+    N6 (net35 VSS) isource dc=25u type=dc
+    N11 (net7 VSS) isource dc=1m type=dc
+    N12 (net11 VSS) isource dc=125u type=dc
+    N5 (net4 VSS) isource dc=100u type=dc
+ends Verstaerker
+// End of subcircuit definition.
+
+// Library name: Projekt
+// Cell name: VerstaerkerTestbench
+// View name: schematic
+I0 (net2 net3 NONINV_OUT INV_OUT VDD 0) Verstaerker
+V0 (VDD 0) vsource dc=vdd type=dc
+R6 (NONINV_OUT 0) resistor r=1M
+R5 (INV_OUT 0) resistor r=1M
+R4 (net2 0) resistor r=10K
+R3 (INV_OUT net2) resistor r=100K
+R2 (NONINV_OUT net3) resistor r=100K
+R1 (net3 SINGLE_IN) resistor r=10K
+V1 (SINGLE_IN 0) vsource mag=100m type=sine delay=0 sinedc=0 ampl=100m \
+        sinephase=0 freq=f0
+C2 (NONINV_OUT 0) capacitor c=5p
+C1 (INV_OUT 0) capacitor c=5p
+simulatorOptions options psfversion="1.4.0" reltol=1e-3 vabstol=1e-6 \
+    iabstol=1e-12 temp=27 tnom=27 scalem=1.0 scale=1.0 gmin=1e-12 rforce=1 \
+    maxnotes=5 maxwarns=5 digits=5 cols=80 pivrel=1e-3 \
+    sensfile="../psf/sens.output" checklimitdest=psf 
+tran tran stop=Tsim errpreset=liberal write="spectre.ic" \
+    writefinal="spectre.fc" annotate=status strobeperiod=Tsample \
+    strobeoutput=strobeonly maxiters=5 
+finalTimeOP info what=oppoint where=rawfile
+ac ac start=800e3 stop=900e6 annotate=status 
+modelParameter info what=models where=rawfile
+element info what=inst where=rawfile
+outputParameter info what=output where=rawfile
+designParamVals info what=parameters where=rawfile
+primitives info what=primitives where=rawfile
+subckts info what=subckts where=rawfile
+save INV_OUT SINGLE_IN 
+saveOptions options save=allpub
